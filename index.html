@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexoWeb — Creación de Páginas Web</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --navy: #1A2744;
+    --navy-light: #2A3D6E;
+    --accent: #C8A96E;
+    --text: #1A2744;
+    --muted: #7A8299;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 5%;
+    background: rgba(245, 240, 232, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(26,39,68,0.08);
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1.5rem;
+    color: var(--navy);
+    letter-spacing: -0.5px;
+  }
+
+  .logo span { color: var(--accent); }
+
+  nav ul { list-style: none; display: flex; gap: 2.5rem; }
+  nav ul a {
+    text-decoration: none;
+    color: var(--navy);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+  nav ul a:hover { opacity: 1; }
+
+  .nav-cta {
+    background: var(--navy);
+    color: var(--cream) !important;
+    padding: 0.6rem 1.4rem;
+    border-radius: 2px;
+    opacity: 1 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--navy-light) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 5% 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: -10%;
+    top: 10%;
+    width: 55%;
+    height: 80%;
+    background: var(--navy);
+    border-radius: 4px;
+    transform: rotate(-2deg);
+    z-index: 0;
+  }
+
+  .hero-text { position: relative; z-index: 1; }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 0.35rem 0.8rem;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--navy);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+    display: block;
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-buttons {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .btn-primary {
+    background: var(--navy);
+    color: var(--cream);
+    padding: 0.9rem 2rem;
+    border: none;
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(26,39,68,0.25);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--navy);
+    padding: 0.9rem 2rem;
+    border: 1.5px solid var(--navy);
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover {
+    background: var(--navy);
+    color: var(--cream);
+  }
+
+  .hero-visual {
+    position: relative; z-index: 1;
+    display: flex; justify-content: center; align-items: center;
+  }
+
+  .hero-card {
+    background: var(--cream);
+    border-radius: 4px;
+    padding: 2rem;
+    width: 320px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    opacity: 0;
+    animation: fadeIn 1s 1s forwards;
+  }
+
+  .hero-card-header {
+    display: flex; gap: 0.4rem; margin-bottom: 1.2rem;
+  }
+
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-r { background: #FF5F57; }
+  .dot-y { background: #FFBD2E; }
+  .dot-g { background: #28CA41; }
+
+  .hero-card-bar {
+    background: rgba(26,39,68,0.08);
+    height: 8px; border-radius: 4px;
+    margin-bottom: 0.6rem;
+  }
+
+  .hero-card-bar.short { width: 60%; }
+  .hero-card-bar.medium { width: 80%; }
+
+  .hero-card-img {
+    background: var(--navy);
+    height: 120px;
+    border-radius: 2px;
+    margin: 1rem 0;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hero-card-img::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 40px;
+    background: linear-gradient(transparent, rgba(200,169,110,0.3));
+  }
+
+  .grid-lines {
+    position: absolute; inset: 0;
+    background-image: 
+      linear-gradient(rgba(245,240,232,0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,240,232,0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .hero-card-stat {
+    display: flex; align-items: center; gap: 0.8rem;
+    padding: 0.8rem;
+    background: var(--navy);
+    border-radius: 2px;
+    margin-top: 0.8rem;
+  }
+
+  .stat-icon {
+    width: 32px; height: 32px;
+    background: var(--accent);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+  }
+
+  .stat-text { color: var(--cream); }
+  .stat-text strong { display: block; font-size: 0.95rem; }
+  .stat-text span { font-size: 0.75rem; opacity: 0.6; }
+
+  /* NÚMEROS */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    background: var(--navy);
+    padding: 0;
+  }
+
+  .stat-item {
+    padding: 3rem 2rem;
+    border-right: 1px solid rgba(245,240,232,0.1);
+    text-align: center;
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-label {
+    color: rgba(245,240,232,0.6);
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* SERVICIOS */
+  .section {
+    padding: 7rem 5%;
+  }
+
+  .section-header {
+    margin-bottom: 4rem;
+  }
+
+  .section-tag {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1.15;
+    max-width: 500px;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: rgba(26,39,68,0.1);
+  }
+
+  .service-card {
+    background: var(--cream);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(26,39,68,0.1); }
+
+  .service-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: rgba(26,39,68,0.06);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .service-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.8rem;
+  }
+
+  .service-card p {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  /* PROCESO */
+  .process { background: var(--navy); padding: 7rem 5%; }
+
+  .process .section-title { color: var(--cream); }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 4rem;
+    position: relative;
+  }
+
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 2rem;
+    left: 12%;
+    right: 12%;
+    height: 1px;
+    background: rgba(200,169,110,0.3);
+  }
+
+  .step {
+    padding: 0 1.5rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .step-num {
+    width: 4rem; height: 4rem;
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: var(--accent);
+    margin: 0 auto 1.5rem;
+    background: var(--navy);
+    position: relative; z-index: 1;
+  }
+
+  .step h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--cream);
+    margin-bottom: 0.6rem;
+  }
+
+  .step p {
+    font-size: 0.85rem;
+    color: rgba(245,240,232,0.5);
+    line-height: 1.6;
+  }
+
+  /* POR QUÉ NOSOTROS */
+  .why {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 70vh;
+  }
+
+  .why-visual {
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    padding: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .why-visual::before {
+    content: 'NW';
+    font-family: 'Playfair Display', serif;
+    font-size: 20rem;
+    font-weight: 900;
+    color: rgba(245,240,232,0.03);
+    position: absolute;
+    line-height: 1;
+  }
+
+  .why-content {
+    padding: 6rem 5rem;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+
+  .why-list { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .why-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(26,39,68,0.08);
+  }
+
+  .why-item:last-child { border-bottom: none; }
+
+  .why-check {
+    width: 24px; height: 24px; flex-shrink: 0;
+    background: var(--navy);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--cream);
+    font-size: 0.75rem;
+    margin-top: 2px;
+  }
+
+  .why-item h4 {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--navy);
+    margin-bottom: 0.3rem;
+  }
+
+  .why-item p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* PRECIO */
+  .pricing { padding: 7rem 5%; text-align: center; }
+
+  .pricing .section-header { text-align: center; }
+  .pricing .section-title { margin: 0 auto; }
+
+  .pricing-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 380px);
+    gap: 2rem;
+    justify-content: center;
+    margin-top: 4rem;
+  }
+
+  .pricing-card {
+    background: var(--cream);
+    border: 1.5px solid rgba(26,39,68,0.1);
+    border-radius: 4px;
+    padding: 2.5rem;
+    text-align: left;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .pricing-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(26,39,68,0.12);
+  }
+
+  .pricing-card.featured {
+    background: var(--navy);
+    border-color: var(--navy);
+  }
+
+  .pricing-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    background: var(--accent);
+    color: var(--navy);
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+  }
+
+  .pricing-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .pricing-card.featured .pricing-name { color: var(--cream); }
+
+  .pricing-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    line-height: 1.55;
+  }
+
+  .pricing-card.featured .pricing-desc { color: rgba(245,240,232,0.55); }
+
+  .pricing-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .pricing-card.featured .pricing-price { color: var(--accent); }
+
+  .pricing-period {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+
+  .pricing-card.featured .pricing-period { color: rgba(245,240,232,0.4); }
+
+  .pricing-features { list-style: none; margin-bottom: 2rem; display: flex; flex-direction: column; gap: 0.7rem; }
+
+  .pricing-features li {
+    font-size: 0.88rem;
+    display: flex; align-items: center; gap: 0.6rem;
+    color: var(--text);
+  }
+
+  .pricing-card.featured .pricing-features li { color: rgba(245,240,232,0.8); }
+
+  .pricing-features li::before {
+    content: '✓';
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* CTA */
+  .cta-section {
+    background: var(--navy);
+    padding: 7rem 5%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -20%;
+    width: 60%;
+    height: 200%;
+    background: radial-gradient(ellipse, rgba(200,169,110,0.08) 0%, transparent 70%);
+  }
+
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 900;
+    color: var(--cream);
+    margin-bottom: 1rem;
+    position: relative;
+  }
+
+  .cta-section h2 span { color: var(--accent); }
+
+  .cta-section p {
+    color: rgba(245,240,232,0.55);
+    font-size: 1rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #0F1929;
+    padding: 3rem 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1.3rem;
+    color: var(--cream);
+  }
+
+  .footer-logo span { color: var(--accent); }
+
+  footer p {
+    color: rgba(245,240,232,0.3);
+    font-size: 0.8rem;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero::before { display: none; }
+    .hero-visual { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .process-steps::before { display: none; }
+    .why { grid-template-columns: 1fr; }
+    .why-visual { display: none; }
+    .pricing-cards { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr; }
+    nav ul { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Nexo<span>Web</span></div>
+  <ul>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#precios">Precios</a></li>
+    <li><a href="#contacto" class="nav-cta">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <span class="hero-tag">Agencia de diseño web</span>
+    <h1>Tu negocio<em>merece</em>una web.</h1>
+    <p>Diseñamos páginas web profesionales para autónomos y pequeñas empresas. Sin tecnicismos, sin complicaciones. Tú te centras en tu negocio, nosotros en tu presencia digital.</p>
+    <div class="hero-buttons">
+      <a href="#contacto" class="btn-primary">Solicitar demo gratuita</a>
+      <a href="#precios" class="btn-secondary">Ver precios</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="hero-card-header">
+        <div class="dot dot-r"></div>
+        <div class="dot dot-y"></div>
+        <div class="dot dot-g"></div>
+      </div>
+      <div class="hero-card-bar medium"></div>
+      <div class="hero-card-bar short"></div>
+      <div class="hero-card-img">
+        <div class="grid-lines"></div>
+      </div>
+      <div class="hero-card-bar medium"></div>
+      <div class="hero-card-stat">
+        <div class="stat-icon">🚀</div>
+        <div class="stat-text">
+          <strong>Web lista en 7 días</strong>
+          <span>Entrega garantizada</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item reveal">
+    <div class="stat-num">7</div>
+    <div class="stat-label">Días de entrega</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Clientes satisfechos</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">24/7</div>
+    <div class="stat-label">Soporte incluido</div>
+  </div>
+</div>
+
+<!-- SERVICIOS -->
+<section class="section" id="servicios">
+  <div class="section-header reveal">
+    <span class="section-tag">Lo que hacemos</span>
+    <h2 class="section-title">Todo lo que necesitas para estar en internet</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <span class="service-icon">🎨</span>
+      <h3>Diseño Web Profesional</h3>
+      <p>Webs modernas, rápidas y adaptadas a móvil. Diseñadas para convertir visitas en clientes desde el primer día.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">02</div>
+      <span class="service-icon">⚙️</span>
+      <h3>Mantenimiento Mensual</h3>
+      <p>Actualizaciones, copias de seguridad y soporte técnico incluidos. Tu web siempre funcionando sin que tengas que preocuparte.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">03</div>
+      <span class="service-icon">📈</span>
+      <h3>Posicionamiento SEO</h3>
+      <p>Optimizamos tu web para que aparezca en Google cuando tus clientes te busquen. Más visibilidad, más negocio.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">04</div>
+      <span class="service-icon">🤖</span>
+      <h3>Chatbot con IA</h3>
+      <p>Atiende a tus clientes las 24 horas del día automáticamente. Responde preguntas, agenda citas y genera leads mientras duermes.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">05</div>
+      <span class="service-icon">📱</span>
+      <h3>Diseño Responsive</h3>
+      <p>Tu web perfecta en cualquier dispositivo. Móvil, tablet u ordenador, siempre con la mejor experiencia de usuario.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">06</div>
+      <span class="service-icon">🔒</span>
+      <h3>Seguridad y Hosting</h3>
+      <p>Alojamiento seguro, certificado SSL y protección incluida. Tu web siempre disponible y protegida.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="process" id="proceso">
+  <div class="section-header reveal">
+    <span class="section-tag" style="color: var(--accent)">Cómo trabajamos</span>
+    <h2 class="section-title">De la idea a la web en 4 pasos</h2>
+  </div>
+  <div class="process-steps">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <h4>Nos contactas</h4>
+      <p>Cuéntanos qué necesitas. Te respondemos en menos de 24 horas.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02</div>
+      <h4>Te mostramos la demo</h4>
+      <p>Preparamos una demo personalizada para tu negocio. Sin compromiso.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03</div>
+      <h4>Desarrollamos</h4>
+      <p>Creamos tu web en 7 días. Tú apruebas cada detalle.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">04</div>
+      <h4>Tu web online</h4>
+      <p>Publicamos, y te damos soporte continuo mes a mes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUÉ -->
+<section class="why">
+  <div class="why-visual"></div>
+  <div class="why-content">
+    <div class="reveal">
+      <span class="section-tag">Por qué NexoWeb</span>
+      <h2 class="section-title">Sin letra pequeña, sin sorpresas</h2>
+    </div>
+    <div class="why-list">
+      <div class="why-item reveal">
+        <div class="why-check">✓</div>
+        <div>
+          <h4>Precio justo y transparente</h4>
+          <p>Sabes exactamente lo que pagas desde el primer día. Sin costes ocultos ni sorpresas en la factura.</p>
+        </div>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-check">✓</div>
+        <div>
+          <h4>Entrega en 7 días garantizada</h4>
+          <p>No esperarás meses. Tu web funcional y online en una semana o te devolvemos el dinero.</p>
+        </div>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-check">✓</div>
+        <div>
+          <h4>Trato cercano y directo</h4>
+          <p>Hablas directamente con quien hace tu web. Sin intermediarios, sin burocracia.</p>
+        </div>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-check">✓</div>
+        <div>
+          <h4>Sin contratos de permanencia</h4>
+          <p>Puedes cancelar cuando quieras. Nos quedamos porque ofrecemos valor, no porque te atemos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRECIOS -->
+<section class="pricing" id="precios">
+  <div class="section-header reveal">
+    <span class="section-tag">Precios</span>
+    <h2 class="section-title">Inversión accesible para cualquier negocio</h2>
+  </div>
+  <div class="pricing-cards">
+    <div class="pricing-card reveal">
+      <div class="pricing-badge">Web básica</div>
+      <div class="pricing-name">Presencia Web</div>
+      <div class="pricing-desc">Todo lo que necesitas para tener presencia profesional en internet.</div>
+      <div class="pricing-price">Consultar</div>
+      <div class="pricing-period">precio único + mantenimiento mensual</div>
+      <ul class="pricing-features">
+        <li>Diseño profesional personalizado</li>
+        <li>Adaptado a móvil y tablet</li>
+        <li>Formulario de contacto</li>
+        <li>Posicionamiento SEO básico</li>
+        <li>Dominio y hosting incluido</li>
+        <li>Entrega en 7 días</li>
+      </ul>
+      <a href="#contacto" class="btn-secondary" style="display:block; text-align:center;">Solicitar info</a>
+    </div>
+    <div class="pricing-card featured reveal">
+      <div class="pricing-badge">Más popular</div>
+      <div class="pricing-name">Web + IA</div>
+      <div class="pricing-desc">Tu web con chatbot inteligente que atiende a tus clientes automáticamente.</div>
+      <div class="pricing-price">Consultar</div>
+      <div class="pricing-period">precio único + mantenimiento mensual</div>
+      <ul class="pricing-features">
+        <li>Todo lo del plan básico</li>
+        <li>Chatbot con inteligencia artificial</li>
+        <li>Respuestas automáticas 24/7</li>
+        <li>Captación de leads automática</li>
+        <li>Panel de gestión incluido</li>
+        <li>Soporte prioritario</li>
+      </ul>
+      <a href="#contacto" class="btn-primary" style="display:block; text-align:center;">Solicitar info</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contacto">
+  <h2 class="reveal">¿Listo para dar el<span> salto digital?</span></h2>
+  <p class="reveal">Escríbenos y te preparamos una demo gratuita de tu web en 24 horas.</p>
+  <a href="mailto:contacto@nexoweb.es" class="btn-primary reveal" style="font-size:1rem; padding: 1rem 2.5rem;">Solicitar demo gratuita →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Nexo<span>Web</span></div>
+  <p>© 2025 NexoWeb. Creación de páginas web profesionales.</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 100);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
